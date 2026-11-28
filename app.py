@@ -266,12 +266,28 @@ def initialize():
             or not os.environ.get("ADMIN_PASSWORD")
         ):
             raise RuntimeError("Production uchun SECRET_KEY, ADMIN_EMAIL va ADMIN_PASSWORD sozlanishi shart.")
-        if not User.query.filter_by(email=admin_email).first():
-            admin = User(full_name="Kutubxona administratori", student_id="ADMIN-001",
-                         email=admin_email, password_hash=generate_password_hash(admin_password),
-                         is_active=True, is_admin=True)
+        admin = User.query.filter_by(email=admin_email).first()
+
+        if admin:
+            if not admin.is_admin:
+                raise RuntimeError(
+                    "ADMIN_EMAIL oddiy foydalanuvchiga tegishli. "
+                    "Render Environment'da boshqa admin email kiriting."
+                )
+            admin.password_hash = generate_password_hash(admin_password)
+            admin.is_active = True
+        else:
+            admin = User(
+                full_name="Kutubxona administratori",
+                student_id="ADMIN-001",
+                email=admin_email,
+                password_hash=generate_password_hash(admin_password),
+                is_active=True,
+                is_admin=True
+            )
             db.session.add(admin)
-            db.session.commit()
+
+        db.session.commit()
 
 initialize()
 
