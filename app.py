@@ -111,9 +111,14 @@ def register():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        email = request.form.get("email", "").strip().lower()
+        login_value = request.form.get("login", "").strip()
         password = request.form.get("password", "")
-        user = User.query.filter_by(email=email).first()
+        user = User.query.filter(
+            db.or_(
+                User.email == login_value.lower(),
+                User.student_id == login_value
+            )
+        ).first()
         if user and check_password_hash(user.password_hash, password):
             if not user.is_active:
                 flash("Hisobingiz hali tasdiqlanmagan. Administratorga murojaat qiling.", "warning")
@@ -122,7 +127,7 @@ def login():
             session["user_id"] = user.id
             flash("Xush kelibsiz!", "success")
             return redirect(url_for("index"))
-        flash("Email yoki parol noto‘g‘ri.", "danger")
+        flash("Email/ID yoki parol noto‘g‘ri.", "danger")
     return render_template("login.html")
 
 @app.route("/logout")
