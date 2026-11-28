@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Kutubxona | Islamic Digital Library{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-pattern"></div><div class="hero-content">
+    <span class="eyebrow">INSTITUT TALABALARI UCHUN RAQAMLI MASKAN</span>
+    <h1>Ilm sari yo‘l<br><em>mutolaadan boshlanadi.</em></h1>
+    <p>Kerakli adabiyotlar, ilmiy manbalar va o‘quv materiallari — yagona raqamli kutubxonada.</p>
+    {% if not current_user %}<div class="hero-actions"><a class="btn btn-gold" href="{{ url_for('register') }}">Talaba sifatida qo‘shilish</a><a class="text-link" href="{{ url_for('login') }}">Hisobim bor →</a></div>{% endif %}
+    <div class="hero-stats"><span><b>01</b> Bilimga ochiq eshik</span><span><b>02</b> Tartibli manbalar</span><span><b>03</b> Qulay mutolaa</span></div>
+  </div>
+  <div class="hero-art"><div class="arch"><div class="arch-inner"><span>۞</span><strong>اقْرَأْ</strong><small>IQRO’</small><i>ILM VA MA’RIFAT</i></div></div></div>
+</section>
+<section class="section-head"><div><span class="eyebrow">RAQAMLI JAVONLAR</span><h2>Elektron kutubxona</h2><p>O‘zingizga kerakli manbani toping.</p></div><span class="book-count">{{ books|length }} ta material</span></section>
+<form class="search-panel" method="get">
+  <div class="search-input"><span>⌕</span><input name="q" value="{{ search_query }}" placeholder="Kitob, muallif yoki mavzu bo‘yicha qidirish..."></div>
+  <select name="category"><option value="">Barcha kategoriyalar</option>{% for c in categories %}<option value="{{ c.id }}" {% if selected_category == c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+  <button class="btn btn-dark">Qidirish</button>
+</form>
+<div class="category-row"><a class="chip {% if not selected_category %}active{% endif %}" href="{{ url_for('index') }}">Barchasi</a>{% for c in categories %}<a class="chip {% if selected_category == c.id %}active{% endif %}" href="{{ url_for('index', category=c.id) }}">{{ c.name }}</a>{% endfor %}</div>
+<div class="book-grid">
+{% for book in books %}
+  <article class="book-card">
+    <a class="cover" href="{{ url_for('book_detail', book_id=book.id) }}">
+      {% if book.cover_name %}<img src="{{ url_for('cover_file', filename=book.cover_name) }}" alt="{{ book.title }}">{% else %}<div class="cover-placeholder"><span>۞</span><small>ISLAMIC<br>DIGITAL LIBRARY</small></div>{% endif %}
+      <span class="pdf-tag">PDF</span>
+    </a>
+    <div class="book-info"><span class="book-category">{{ book.category.name }}</span><h3><a href="{{ url_for('book_detail', book_id=book.id) }}">{{ book.title }}</a></h3><p>{{ book.author }}</p><a class="details-link" href="{{ url_for('book_detail', book_id=book.id) }}">Batafsil ko‘rish <span>→</span></a></div>
+  </article>
+{% else %}
+  <div class="empty-state"><span>۞</span><h3>Hozircha material topilmadi</h3><p>Qidiruvni o‘zgartiring yoki keyinroq qayta tekshiring.</p></div>
+{% endfor %}
+</div>
+{% endblock %}

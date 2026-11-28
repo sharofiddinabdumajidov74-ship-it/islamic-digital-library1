@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Kirish{% endblock %}
+{% block content %}<section class="auth-wrap"><div class="auth-card"><span class="auth-icon">۞</span><span class="eyebrow">XUSH KELIBSIZ</span><h1>Hisobingizga kiring</h1><p>Institut kutubxonasidan foydalanishni davom ettiring.</p>
+<form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Email manzil<input type="email" name="email" required autocomplete="email"></label><label>Parol<input type="password" name="password" required autocomplete="current-password"></label><button class="btn btn-dark full">Kirish</button></form>
+<div class="auth-bottom">Hisobingiz yo‘qmi? <a href="{{ url_for('register') }}">Ro‘yxatdan o‘ting</a></div></div></section>{% endblock %}

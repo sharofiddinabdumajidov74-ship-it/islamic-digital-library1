@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Islamic Digital Library{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">۞</span><span>Islamic <b>Digital Library</b><small>ILM • MA’RIFAT • TARAQQIYOT</small></span></a>
+  <nav>
+    <a href="{{ url_for('index') }}">Kutubxona</a>
+    {% if current_user %}
+      <a href="{{ url_for('saved_books') }}">Saqlanganlar</a>
+      {% if current_user.is_admin %}<a href="{{ url_for('admin_dashboard') }}">Admin panel</a>{% endif %}
+      <span class="nav-user">{{ current_user.full_name }}</span><a class="nav-cta" href="{{ url_for('logout') }}">Chiqish</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Kirish</a><a class="nav-cta" href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="page">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer><span class="footer-symbol">۞</span><p>Islamic Digital Library · {{ now_year }}</p><small>Bilim izlash — ma’rifat sari qadam.</small></footer>
+</body></html>
