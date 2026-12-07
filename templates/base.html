@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="UNESCO Kutubxonasi — talabalar uchun mustaqil raqamli kutubxona. Elektron kitoblar, ilmiy manbalar va o‘quv materiallarini toping.">
-  <meta name="keywords" content="UNESCO Kutubxonasi, raqamli kutubxona, elektron kitoblar, talabalar kutubxonasi, ilmiy manbalar">
+  <meta name="description" content="Raqamli Kutubxona — talabalar uchun mustaqil raqamli kutubxona. Elektron kitoblar, ilmiy manbalar va o‘quv materiallarini toping.">
+  <meta name="keywords" content="Raqamli Kutubxona, raqamli kutubxona, elektron kitoblar, talabalar kutubxonasi, ilmiy manbalar">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://islamic-digital-library1.onrender.com/">
-  <title>{% block title %}UNESCO Kutubxonasi{% endblock %}</title>
+  <title>{% block title %}Raqamli Kutubxona{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">U</span><span><b>UNESCO Kutubxonasi</b><small>MUSTAQIL RAQAMLI KUTUBXONA</small></span></a>
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">U</span><span><b>Raqamli Kutubxona</b><small>MUSTAQIL RAQAMLI KUTUBXONA</small></span></a>
   <nav>
     <a href="{{ url_for('index') }}">Kutubxona</a>
     {% if current_user %}
@@ -32,5 +32,5 @@
   {% endwith %}
   {% block content %}{% endblock %}
 </main>
-<footer><span class="footer-symbol">۞</span><p>UNESCO Kutubxonasi · {{ now_year }}</p><small>Mustaqil ta’lim loyihasi. UNESCO tashkiloti bilan rasmiy aloqasi yo‘q.</small></footer>
+<footer><span class="footer-symbol">R</span><p>Raqamli Kutubxona · {{ now_year }}</p><small>Mustaqil ta’lim loyihasi. Mustaqil ta’lim loyihasi.</small></footer>
 </body></html>
