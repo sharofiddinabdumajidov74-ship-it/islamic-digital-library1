@@ -1,7 +1,12 @@
 <!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UNESCO Kutubxonasi — talabalar uchun mustaqil raqamli kutubxona. Elektron kitoblar, ilmiy manbalar va o‘quv materiallarini toping.">
+  <meta name="keywords" content="UNESCO Kutubxonasi, raqamli kutubxona, elektron kitoblar, talabalar kutubxonasi, ilmiy manbalar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://islamic-digital-library1.onrender.com/">
   <title>{% block title %}UNESCO Kutubxonasi{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -9,7 +14,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">۞</span><span>Islamic <b>Digital Library</b><small>MUSTAQIL RAQAMLI KUTUBXONA</small></span></a>
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">۞</span><span><b>UNESCO Kutubxonasi</b><small>MUSTAQIL RAQAMLI KUTUBXONA</small></span></a>
   <nav>
     <a href="{{ url_for('index') }}">Kutubxona</a>
     {% if current_user %}
