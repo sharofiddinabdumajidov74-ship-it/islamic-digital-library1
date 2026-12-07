@@ -78,7 +78,7 @@ def robots_txt():
         "Disallow: /login",
         "Disallow: /register",
         "Disallow: /saved",
-        "Sitemap: https://unesco-kutubxonasi.onrender.com/sitemap.xml"
+        "Sitemap: https://islamic-digital-library1.onrender.com/sitemap.xml"
     ]
     return Response("\\n".join(lines), mimetype="text/plain")
 
@@ -87,7 +87,7 @@ def sitemap():
     xml = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://unesco-kutubxonasi.onrender.com/</loc>
+    <loc>https://islamic-digital-library1.onrender.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
