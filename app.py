@@ -78,7 +78,7 @@ def robots_txt():
         "Disallow: /login",
         "Disallow: /register",
         "Disallow: /saved",
-        "Sitemap: https://islamic-digital-library1.onrender.com/sitemap.xml"
+        "Sitemap: https://unesco-kutubxonasi.onrender.com/sitemap.xml"
     ]
     return Response("\\n".join(lines), mimetype="text/plain")
 
@@ -87,7 +87,7 @@ def sitemap():
     xml = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://islamic-digital-library1.onrender.com/</loc>
+    <loc>https://unesco-kutubxonasi.onrender.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -286,7 +286,7 @@ def initialize():
     with app.app_context():
         db.create_all()
         if Category.query.count() == 0:
-            for name in ["Dinshunoslik", "Islom tarixi", "Qur’onshunoslik", "Fiqh", "Hadis", "Falsafa", "Umumiy fanlar"]:
+            for name in ["Adabiyot", "Tarix", "Geografiya", "Biologiya", "Fizika", "Matematika", "Informatika", "Iqtisodiyot", "Huquq", "Chet tillari", "Boshqa"]:
                 db.session.add(Category(name=name))
             db.session.commit()
         admin_email = os.environ.get("ADMIN_EMAIL", "admin@library.local")
