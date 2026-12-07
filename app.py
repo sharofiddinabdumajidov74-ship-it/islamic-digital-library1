@@ -53,10 +53,6 @@ def login_required(fn):
         if not user:
             flash("Bu sahifaga kirish uchun tizimga kiring.", "warning")
             return redirect(url_for("login"))
-        if not user.is_active:
-            session.clear()
-            flash("Hisobingiz hali administrator tomonidan tasdiqlanmagan.", "warning")
-            return redirect(url_for("login"))
         return fn(*args, **kwargs)
     return wrapper
 
@@ -126,7 +122,7 @@ def register():
             flash("Bu email yoki talaba ID avval ro‘yxatdan o‘tgan.", "danger")
         else:
             user = User(full_name=full_name, student_id=student_id, email=email,
-                        password_hash=generate_password_hash(password), is_active=False)
+                        password_hash=generate_password_hash(password), is_active=True)
             db.session.add(user)
             db.session.commit()
             flash("Ro‘yxatdan o‘tish so‘rovingiz yuborildi. Administrator tasdiqlagach kira olasiz.", "success")
@@ -145,9 +141,6 @@ def login():
             )
         ).first()
         if user and check_password_hash(user.password_hash, password):
-            if not user.is_active:
-                flash("Hisobingiz hali tasdiqlanmagan. Administratorga murojaat qiling.", "warning")
-                return render_template("login.html")
             session.clear()
             session["user_id"] = user.id
             flash("Xush kelibsiz!", "success")
