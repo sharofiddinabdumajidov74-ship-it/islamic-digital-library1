@@ -1,2 +1,2 @@
-# islamic-digital-library1
-islamic-digital-library-v2
+#raqamli-kutubxona
+raqamli-kutubxona2
