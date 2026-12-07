@@ -17,7 +17,6 @@
   <select name="category"><option value="">Barcha kategoriyalar</option>{% for c in categories %}<option value="{{ c.id }}" {% if selected_category == c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
   <button class="btn btn-dark">Qidirish</button>
 </form>
-<div class="category-row"><a class="chip {% if not selected_category %}active{% endif %}" href="{{ url_for('index') }}">Barchasi</a>{% for c in categories %}<a class="chip {% if selected_category == c.id %}active{% endif %}" href="{{ url_for('index', category=c.id) }}">{{ c.name }}</a>{% endfor %}</div>
 <div class="book-grid">
 {% for book in books %}
   <article class="book-card">
