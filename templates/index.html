@@ -21,13 +21,13 @@
 {% for book in books %}
   <article class="book-card">
     <a class="cover" href="{{ url_for('book_detail', book_id=book.id) }}">
-      {% if book.cover_name %}<img src="{{ url_for('cover_file', filename=book.cover_name) }}" alt="{{ book.title }}">{% else %}<div class="cover-placeholder"><span>U</span><small>RAQAMLI<br>KUTUBXONASI</small></div>{% endif %}
+      {% if book.cover_name %}<img src="{{ url_for('cover_file', filename=book.cover_name) }}" alt="{{ book.title }}">{% else %}<div class="cover-placeholder"><svg class="book-mark-icon" viewBox="0 0 64 48" aria-hidden="true"><path d="M5 9c10-4 19-2 27 5v27C24 34 15 32 5 36V9Z"/><path d="M59 9c-10-4-19-2-27 5v27c8-7 17-9 27-5V9Z"/><path d="M32 14v27"/></svg><small>RAQAMLI<br>KUTUBXONASI</small></div>{% endif %}
       <span class="pdf-tag">PDF</span>
     </a>
     <div class="book-info"><span class="book-category">{{ book.category.name }}</span><h3><a href="{{ url_for('book_detail', book_id=book.id) }}">{{ book.title }}</a></h3><p>{{ book.author }}</p><a class="details-link" href="{{ url_for('book_detail', book_id=book.id) }}">Batafsil ko‘rish <span>→</span></a></div>
   </article>
 {% else %}
-  <div class="empty-state"><span>U</span><h3>Hozircha material topilmadi</h3><p>Qidiruvni o‘zgartiring yoki keyinroq qayta tekshiring.</p></div>
+  <div class="empty-state"><span><svg class="book-mark-icon" viewBox="0 0 64 48" aria-hidden="true"><path d="M5 9c10-4 19-2 27 5v27C24 34 15 32 5 36V9Z"/><path d="M59 9c-10-4-19-2-27 5v27c8-7 17-9 27-5V9Z"/><path d="M32 14v27"/></svg></span><h3>Hozircha material topilmadi</h3><p>Qidiruvni o‘zgartiring yoki keyinroq qayta tekshiring.</p></div>
 {% endfor %}
 </div>
 {% endblock %}
